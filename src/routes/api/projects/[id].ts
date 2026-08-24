@@ -1,13 +1,7 @@
 // /api/projects/:id — read, switch active, regenerate, or delete a project.
 
 import type { APIEvent } from "@solidjs/start/server";
-import {
-  deleteProject,
-  getProject,
-  regenerate,
-  setActiveProject,
-  setVersion,
-} from "~/lib/repo";
+import { deleteProject, getProject, regenerate, setActiveProject, setVersion } from "~/lib/repo";
 
 function json(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {

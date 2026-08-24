@@ -3,8 +3,8 @@
 // Keeps the domain types (see types.ts) intact so the presentation layer never
 // has to know whether storage is a localStorage blob or a relational store.
 
-import { getDB, uid } from "./sqlite";
 import { generateVersion } from "./generate";
+import { getDB, uid } from "./sqlite";
 import type { Project, Version, VersionMeta } from "./types";
 
 // ----- row shapes (flat, as stored) -----
@@ -87,13 +87,9 @@ export function listProjects(): Project[] {
 
 export function getProject(id: string): Project | null {
   const db = getDB();
-  const p = db.prepare("SELECT * FROM projects WHERE id = ?").get(id) as
-    | ProjectRow
-    | undefined;
+  const p = db.prepare("SELECT * FROM projects WHERE id = ?").get(id) as ProjectRow | undefined;
   if (!p) return null;
-  const all = db
-    .prepare("SELECT * FROM versions WHERE project_id = ?")
-    .all(id) as VersionRow[];
+  const all = db.prepare("SELECT * FROM versions WHERE project_id = ?").all(id) as VersionRow[];
   return toProject(p, all);
 }
 
@@ -132,10 +128,7 @@ export function createProject(name: string, prompt: string): Project {
 export function regenerate(projectId: string, prompt: string): Project {
   const db = getDB();
   const tx = db.transaction(() => {
-    db.prepare("UPDATE projects SET prompt = ? WHERE id = ?").run(
-      prompt,
-      projectId,
-    );
+    db.prepare("UPDATE projects SET prompt = ? WHERE id = ?").run(prompt, projectId);
     clearCurrent(db, projectId);
     const v = insertVersion(db, projectId, prompt, true);
     return v;
@@ -148,8 +141,10 @@ export function setVersion(projectId: string, versionId: string): void {
   const db = getDB();
   const tx = db.transaction(() => {
     clearCurrent(db, projectId);
-    db.prepare("UPDATE versions SET is_current = 1 WHERE id = ? AND project_id = ?")
-      .run(versionId, projectId);
+    db.prepare("UPDATE versions SET is_current = 1 WHERE id = ? AND project_id = ?").run(
+      versionId,
+      projectId,
+    );
   });
   tx();
 }
@@ -160,9 +155,7 @@ export function deleteProject(id: string): void {
 }
 
 function clearCurrent(db: ReturnType<typeof getDB>, projectId: string): void {
-  db.prepare("UPDATE versions SET is_current = 0 WHERE project_id = ?").run(
-    projectId,
-  );
+  db.prepare("UPDATE versions SET is_current = 0 WHERE project_id = ?").run(projectId);
 }
 
 function insertVersion(
@@ -188,13 +181,9 @@ function insertVersion(
     isCurrent ? 1 : 0,
     v.createdAt,
   );
-  return db
-    .prepare("SELECT * FROM versions WHERE id = ?")
-    .get(v.id) as VersionRow;
+  return db.prepare("SELECT * FROM versions WHERE id = ?").get(v.id) as VersionRow;
 }
 
 export function getCurrentVersion(p: Project): Version | undefined {
-  return (
-    p.versions.find((v) => v.id === p.currentVersionId) ?? p.versions[0]
-  );
+  return p.versions.find((v) => v.id === p.currentVersionId) ?? p.versions[0];
 }

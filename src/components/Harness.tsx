@@ -1,14 +1,14 @@
-import { createSignal, For, Show, createResource } from "solid-js";
-import type { Project, Version } from "~/lib/types";
+import { createResource, createSignal, For, Show } from "solid-js";
 import {
   createProject,
   deleteProject,
+  exportVersion,
   fetchProjects,
   regenerate,
   setActive,
   setVersion,
-  exportVersion,
 } from "~/lib/api";
+import type { Project, Version } from "~/lib/types";
 
 // The product loop: describe → generate → preview → version → export.
 //
@@ -37,7 +37,7 @@ export function Harness() {
   const versions = () => active()?.versions ?? [];
   const current = () => {
     const a = active();
-    return a ? a.versions.find((v) => v.id === a.currentVersionId) ?? a.versions[0] : undefined;
+    return a ? (a.versions.find((v) => v.id === a.currentVersionId) ?? a.versions[0]) : undefined;
   };
 
   async function run(targetPrompt: string) {
@@ -47,9 +47,7 @@ export function Harness() {
     setError(null);
     try {
       const a = active();
-      const project = a
-        ? await regenerate(a.id, text)
-        : await createProject(text);
+      const project = a ? await regenerate(a.id, text) : await createProject(text);
       setActiveId(project.id);
       await refetch();
       setPrompt("");
@@ -112,10 +110,7 @@ export function Harness() {
 
       {/* Right: prompt + preview */}
       <div class="flex flex-col gap-5">
-        <form
-          onSubmit={onSubmit}
-          class="rounded-xl border border-ink-100 bg-white"
-        >
+        <form onSubmit={onSubmit} class="rounded-xl border border-ink-100 bg-white">
           <div class="flex items-stretch gap-2 p-2">
             <input
               type="text"
@@ -129,7 +124,14 @@ export function Harness() {
               disabled={busy() || !prompt().trim()}
               class="shrink-0 rounded-lg bg-ink-900 px-5 py-3 text-[13px] font-medium text-white transition hover:bg-black active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <Show when={!busy()} fallback={<span class="inline-flex items-center gap-2"><Spinner /> Working</span>}>
+              <Show
+                when={!busy()}
+                fallback={
+                  <span class="inline-flex items-center gap-2">
+                    <Spinner /> Working
+                  </span>
+                }
+              >
                 Generate
               </Show>
             </button>
@@ -156,10 +158,7 @@ export function Harness() {
           </p>
         </Show>
 
-        <Show
-          when={current()}
-          fallback={<EmptyPreview />}
-        >
+        <Show when={current()} fallback={<EmptyPreview />}>
           {(v) => <Preview version={v()} />}
         </Show>
       </div>
@@ -177,48 +176,46 @@ function Rail(props: {
     <div class="rounded-xl border border-ink-100 bg-white">
       <div class="flex items-center justify-between px-4 py-3">
         <h2 class="text-[12px] font-medium text-ink-500">Projects</h2>
-        <span class="font-mono text-[11px] text-ink-300">
-          {props.projects.length}
-        </span>
+        <span class="font-mono text-[11px] text-ink-300">{props.projects.length}</span>
       </div>
       <Show
         when={props.projects.length > 0}
         fallback={
-          <p class="px-4 pb-4 text-[13px] text-ink-300">
-            No projects yet. Generate one to begin.
-          </p>
+          <p class="px-4 pb-4 text-[13px] text-ink-300">No projects yet. Generate one to begin.</p>
         }
       >
         <div class="flex flex-col gap-1 px-2 pb-2">
           <For each={props.projects}>
             {(p) => (
-              <button
-                onClick={() => props.onPick(p)}
+              <div
                 class={`group flex items-center justify-between rounded-lg px-3 py-2.5 text-left transition ${
                   p.id === props.activeId
                     ? "bg-ink-50 text-ink-900"
                     : "hover:bg-ink-50 text-ink-700"
                 }`}
               >
-                <div class="min-w-0">
+                <button
+                  type="button"
+                  onClick={() => props.onPick(p)}
+                  class="min-w-0 flex-1 text-left"
+                >
                   <div class="truncate text-[13px] font-medium">{p.name}</div>
                   <div class="truncate font-mono text-[11px] text-ink-300">
                     {p.versions.length} version{p.versions.length === 1 ? "" : "s"}
                   </div>
-                </div>
-                <span
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    if (confirm("Delete this project and all its versions?"))
-                      props.onDelete(p.id);
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (confirm("Delete this project and all its versions?")) props.onDelete(p.id);
                   }}
                   class="ml-2 shrink-0 text-ink-300 opacity-0 transition group-hover:opacity-100 hover:text-ink-900"
                   title="Delete project"
                   aria-label={`Delete ${p.name}`}
                 >
                   ✕
-                </span>
-              </button>
+                </button>
+              </div>
             )}
           </For>
         </div>
@@ -234,28 +231,23 @@ function VersionRail(props: {
 }) {
   return (
     <div class="rounded-xl border border-ink-100 bg-white">
-      <h2 class="px-4 py-3 text-[12px] font-medium text-ink-500">
-        Versions
-      </h2>
+      <h2 class="px-4 py-3 text-[12px] font-medium text-ink-500">Versions</h2>
       <div class="max-h-72 overflow-y-auto px-2 pb-2">
         <div class="flex flex-col gap-1">
           <For each={props.versions}>
             {(v, i) => (
               <button
+                type="button"
                 onClick={() => props.onRestore(v)}
                 class={`flex items-center justify-between rounded-lg px-3 py-2 text-left transition ${
-                  v.id === props.currentId
-                    ? "bg-ink-50"
-                    : "hover:bg-ink-50"
+                  v.id === props.currentId ? "bg-ink-50" : "hover:bg-ink-50"
                 }`}
               >
                 <div class="min-w-0">
                   <div class="font-mono text-[12px] font-medium text-ink-700">
                     v{props.versions.length - i()}
                   </div>
-                  <div class="truncate text-[12px] text-ink-300">
-                    {v.prompt}
-                  </div>
+                  <div class="truncate text-[12px] text-ink-300">{v.prompt}</div>
                 </div>
                 <span class="ml-2 shrink-0 rounded bg-ink-50 px-1.5 py-0.5 font-mono text-[10px] text-ink-500">
                   {v.meta.palette}
@@ -288,6 +280,7 @@ function Preview(props: { version: Version }) {
             {props.version.meta.siteType} · {props.version.meta.palette}
           </span>
           <button
+            type="button"
             onClick={() => exportVersion(props.version)}
             class="rounded-md bg-ink-900 px-3 py-1.5 text-[12px] font-medium text-white transition hover:bg-black"
           >
@@ -310,9 +303,7 @@ function EmptyPreview() {
   return (
     <div class="grid h-[420px] place-items-center rounded-xl border border-dashed border-ink-100 bg-white">
       <div class="text-center">
-        <p class="text-[15px] font-medium text-ink-900">
-          Your generated site appears here
-        </p>
+        <p class="text-[15px] font-medium text-ink-900">Your generated site appears here</p>
         <p class="mt-1 text-[13px] text-ink-300">
           Describe what you want above and choose generate.
         </p>

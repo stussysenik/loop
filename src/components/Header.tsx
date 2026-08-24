@@ -1,6 +1,6 @@
-import { A } from "@solidjs/router";
-import { Show, createSignal } from "solid-js";
 import { Menu } from "@ark-ui/solid";
+import { A } from "@solidjs/router";
+import { createSignal, Show } from "solid-js";
 
 // Clear navbar hierarchy.
 //

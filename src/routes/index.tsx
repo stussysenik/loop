@@ -1,7 +1,7 @@
 import { createResource, For, Show } from "solid-js";
-import { Header } from "~/components/Header";
-import { Harness } from "~/components/Harness";
 import { DatabasePanel } from "~/components/DatabasePanel";
+import { Harness } from "~/components/Harness";
+import { Header } from "~/components/Header";
 import { fetchProjects } from "~/lib/api";
 
 // Loop — one page, built as a sequence of distinct chapters.
@@ -39,16 +39,14 @@ export default function Home() {
       {/* Hero — one idea: what this is, and the one action. */}
       <section class="border-b border-ink-100">
         <div class="mx-auto max-w-5xl px-6 pb-20 pt-28">
-          <p class="text-[12px] font-medium text-ink-500">
-            One thing, done well.
-          </p>
+          <p class="text-[12px] font-medium text-ink-500">One thing, done well.</p>
           <h1 class="mt-4 max-w-[18ch] text-4xl font-semibold leading-[1.05] tracking-tight text-ink-900 sm:text-6xl">
             The page you send into the room.
           </h1>
           <p class="mt-6 max-w-prose text-lg leading-relaxed text-ink-700">
-            Loop turns one sentence into a sharp, self-contained page —
-            the deal asset a founder trusts at six figures. One click.
-            Fully versioned, no lock-in. Describe it, and it is yours.
+            Loop turns one sentence into a sharp, self-contained page — the deal asset a founder
+            trusts at six figures. One click. Fully versioned, no lock-in. Describe it, and it is
+            yours.
           </p>
           <div class="mt-8 flex flex-wrap items-center gap-3">
             <a
@@ -83,15 +81,9 @@ export default function Home() {
             <For each={STEPS}>
               {(step) => (
                 <div class="bg-white p-7">
-                  <span class="font-mono text-[12px] text-ink-300">
-                    {step.n}
-                  </span>
-                  <h3 class="mt-3 text-[15px] font-medium text-ink-900">
-                    {step.t}
-                  </h3>
-                  <p class="mt-2 text-[14px] leading-relaxed text-ink-700">
-                    {step.d}
-                  </p>
+                  <span class="font-mono text-[12px] text-ink-300">{step.n}</span>
+                  <h3 class="mt-3 text-[15px] font-medium text-ink-900">{step.t}</h3>
+                  <p class="mt-2 text-[14px] leading-relaxed text-ink-700">{step.d}</p>
                 </div>
               )}
             </For>
@@ -117,12 +109,12 @@ export default function Home() {
       <footer class="border-t border-ink-100">
         <div class="mx-auto flex max-w-5xl flex-col gap-2 px-6 py-10 sm:flex-row sm:items-center sm:justify-between">
           <div class="flex items-center gap-2 text-[13px] font-medium text-ink-900">
-            <span aria-hidden="true" class="font-mono text-ink-300">◇</span>
+            <span aria-hidden="true" class="font-mono text-ink-300">
+              ◇
+            </span>
             Loop
           </div>
-          <p class="text-[12px] text-ink-300">
-            Loop · one thing, done well. Versioned by default.
-          </p>
+          <p class="text-[12px] text-ink-300">Loop · one thing, done well. Versioned by default.</p>
         </div>
       </footer>
     </div>

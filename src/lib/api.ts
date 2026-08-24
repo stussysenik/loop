@@ -23,10 +23,7 @@ export async function fetchProjects(): Promise<Project[]> {
   return data.projects;
 }
 
-export async function createProject(
-  prompt: string,
-  name?: string,
-): Promise<Project> {
+export async function createProject(prompt: string, name?: string): Promise<Project> {
   const data = await request<{ project: Project }>("/api/projects", {
     method: "POST",
     body: JSON.stringify({ prompt, name }),
@@ -34,14 +31,11 @@ export async function createProject(
   return data.project;
 }
 
-export async function regenerate(
-  id: string,
-  prompt: string,
-): Promise<Project> {
-  const data = await request<{ project: Project }>(
-    `/api/projects/${id}`,
-    { method: "POST", body: JSON.stringify({ prompt }) },
-  );
+export async function regenerate(id: string, prompt: string): Promise<Project> {
+  const data = await request<{ project: Project }>(`/api/projects/${id}`, {
+    method: "POST",
+    body: JSON.stringify({ prompt }),
+  });
   return data.project;
 }
 
@@ -52,10 +46,7 @@ export async function setActive(id: string): Promise<void> {
   });
 }
 
-export async function setVersion(
-  id: string,
-  versionId: string,
-): Promise<void> {
+export async function setVersion(id: string, versionId: string): Promise<void> {
   await request(`/api/projects/${id}`, {
     method: "PUT",
     body: JSON.stringify({ versionId }),
@@ -66,11 +57,7 @@ export async function deleteProject(id: string): Promise<void> {
   await request(`/api/projects/${id}`, { method: "DELETE" });
 }
 
-export function exportVersion(v: {
-  id: string;
-  html: string;
-  meta: { title: string };
-}): void {
+export function exportVersion(v: { id: string; html: string; meta: { title: string } }): void {
   // Client-only download; unchanged from before.
   const blob = new Blob([v.html], { type: "text/html" });
   const url = URL.createObjectURL(blob);

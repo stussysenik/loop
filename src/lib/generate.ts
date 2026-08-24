@@ -1,6 +1,5 @@
-import type { ParsedIntent, Version, VersionMeta } from "./types";
-import { PALETTES } from "./palettes";
 import { parsePrompt } from "./parse";
+import type { ParsedIntent, Version, VersionMeta } from "./types";
 
 // The generation engine. Pure function: intent → full HTML document.
 // Output is self-contained (inline styles, inline SVG) so exported files open
@@ -19,7 +18,7 @@ function pad(): string {
   return "padding: clamp(4.5rem, 9vw, 8rem) clamp(1.25rem, 5vw, 4rem);";
 }
 
-function escape(s: string): string {
+function escapeHtml(s: string): string {
   return s
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -72,7 +71,7 @@ function buildNav(intent: ParsedIntent, seed: number): string {
     .join("");
   return `
   <div style="${pad()}display:flex;align-items:center;justify-content:space-between;padding-top:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid rgb(0 0 0 / 8%);">
-    <a href="#top" style="font-weight:600;color:#000;text-decoration:none;font-size:1rem;letter-spacing:-0.01em;">${escape(intent.productName)}</a>
+    <a href="#top" style="font-weight:600;color:#000;text-decoration:none;font-size:1rem;letter-spacing:-0.01em;">${escapeHtml(intent.productName)}</a>
     <nav style="display:flex;gap:2rem;align-items:center;">${links}</nav>
   </div>`;
 }
@@ -83,7 +82,7 @@ function buildHero(intent: ParsedIntent, seed: number): string {
   <section id="top" style="${pad()}display:flex;flex-direction:column;justify-content:center;min-height:70vh;gap:2rem;">
     <p style="margin:0;font-size:0.8rem;font-weight:500;letter-spacing:0.04em;color:rgb(0 0 0 / 44%);">${intent.siteType.toUpperCase() === "SAAS" ? "Product" : "Studio"} · Established 2024</p>
     <h1 style="margin:0;font-size:clamp(2.75rem, 6vw, 5rem);line-height:1.02;font-weight:600;letter-spacing:-0.03em;color:#000;max-width:18ch;">
-      ${escape(intent.tagline)}
+      ${escapeHtml(intent.tagline)}
     </h1>
     <p style="margin:0;font-size:clamp(1.05rem, 2vw, 1.25rem);line-height:1.6;color:rgb(0 0 0 / 64%);max-width:52ch;">
       ${lead}
@@ -104,8 +103,8 @@ function buildFeatures(intent: ParsedIntent, seed: number): string {
       return `
       <div style="padding:1.75rem 0;display:flex;flex-direction:column;gap:0.75rem;border-bottom:1px solid rgb(0 0 0 / 8%);">
         <span style="font-family:ui-monospace,monospace;font-size:0.75rem;font-weight:500;color:rgb(0 0 0 / 44%);">${num}</span>
-        <h3 style="margin:0;font-size:1.15rem;font-weight:600;color:#000;">${escape(title)}</h3>
-        <p style="margin:0;font-size:0.95rem;line-height:1.65;color:rgb(0 0 0 / 64%);">${escape(copy)}</p>
+        <h3 style="margin:0;font-size:1.15rem;font-weight:600;color:#000;">${escapeHtml(title)}</h3>
+        <p style="margin:0;font-size:0.95rem;line-height:1.65;color:rgb(0 0 0 / 64%);">${escapeHtml(copy)}</p>
       </div>`;
     })
     .join("\n");
@@ -114,8 +113,8 @@ function buildFeatures(intent: ParsedIntent, seed: number): string {
   <section id="work" style="${pad()}display:flex;flex-direction:column;gap:3rem;">
     <div style="display:flex;flex-direction:column;gap:1rem;max-width:52ch;">
       <p style="margin:0;font-size:0.8rem;font-weight:500;letter-spacing:0.04em;color:rgb(0 0 0 / 44%);">What we do</p>
-      <h2 style="margin:0;font-size:clamp(1.75rem, 3.5vw, 2.5rem);font-weight:600;letter-spacing:-0.02em;color:#000;line-height:1.1;">${escape(intent.productName)} is built around a small set of commitments.</h2>
-      <p style="margin:0;font-size:1.05rem;line-height:1.65;color:rgb(0 0 0 / 64%);">${escape(body)}</p>
+      <h2 style="margin:0;font-size:clamp(1.75rem, 3.5vw, 2.5rem);font-weight:600;letter-spacing:-0.02em;color:#000;line-height:1.1;">${escapeHtml(intent.productName)} is built around a small set of commitments.</h2>
+      <p style="margin:0;font-size:1.05rem;line-height:1.65;color:rgb(0 0 0 / 64%);">${escapeHtml(body)}</p>
     </div>
     <div style="display:flex;flex-direction:column;">
       ${cards}
@@ -131,7 +130,7 @@ function buildShowcase(intent: ParsedIntent, seed: number): string {
       <div style="grid-column:span 7;display:flex;flex-direction:column;gap:1.25rem;">
         <p style="margin:0;font-size:0.8rem;font-weight:500;letter-spacing:0.04em;color:rgb(0 0 0 / 44%);">In practice</p>
         <h2 style="margin:0;font-size:clamp(1.5rem, 3vw, 2.25rem);font-weight:600;letter-spacing:-0.02em;color:#000;line-height:1.1;">A single page, considered down to the last detail.</h2>
-        <p style="margin:0;font-size:1rem;line-height:1.65;color:rgb(0 0 0 / 64%);">${escape(body)}</p>
+        <p style="margin:0;font-size:1rem;line-height:1.65;color:rgb(0 0 0 / 64%);">${escapeHtml(body)}</p>
       </div>
       <div style="grid-column:span 5;border:1px solid rgb(0 0 0 / 10%);border-radius:10px;padding:2.5rem;display:flex;flex-direction:column;gap:1.5rem;background:#fff;">
         <p style="margin:0;font-size:0.75rem;font-weight:500;letter-spacing:0.04em;color:rgb(0 0 0 / 44%);">Engagement</p>
@@ -160,11 +159,11 @@ function buildTestimonial(intent: ParsedIntent, seed: number): string {
   <section style="${pad()}display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.5rem;">
     <figure style="margin:0;max-width:60ch;display:flex;flex-direction:column;gap:1.5rem;">
       <blockquote style="margin:0;font-size:clamp(1.25rem, 2.5vw, 1.75rem);line-height:1.45;font-weight:500;color:#000;letter-spacing:-0.01em;">
-        “${escape(quote)}”
+        “${escapeHtml(quote)}”
       </blockquote>
       <figcaption style="display:flex;align-items:center;justify-content:center;gap:0.75rem;font-size:0.9rem;">
         <span style="width:36px;height:36px;border-radius:50%;background:rgb(0 0 0 / 6%);"></span>
-        <span style="color:rgb(0 0 0 / 64%);">A collaborator, on working with ${escape(intent.productName)}</span>
+        <span style="color:rgb(0 0 0 / 64%);">A collaborator, on working with ${escapeHtml(intent.productName)}</span>
       </figcaption>
     </figure>
   </section>`;
@@ -172,10 +171,22 @@ function buildTestimonial(intent: ParsedIntent, seed: number): string {
 
 function buildProcess(intent: ParsedIntent, seed: number): string {
   const steps = [
-    ["Listen", "One conversation. We learn what you are making, who it is for, and what success looks like before anything is designed."],
-    ["Sketch", "A small set of directions, shown as they are made. Nothing is hidden; nothing is precious. The work improves in the open."],
-    ["Refine", "The chosen direction is carried through every detail — type, space, motion, and the quiet things that hold a page together."],
-    ["Ship", "A self-contained file you can open anywhere. No build step, no dependencies, no lock-in. The work is yours."],
+    [
+      "Listen",
+      "One conversation. We learn what you are making, who it is for, and what success looks like before anything is designed.",
+    ],
+    [
+      "Sketch",
+      "A small set of directions, shown as they are made. Nothing is hidden; nothing is precious. The work improves in the open.",
+    ],
+    [
+      "Refine",
+      "The chosen direction is carried through every detail — type, space, motion, and the quiet things that hold a page together.",
+    ],
+    [
+      "Ship",
+      "A self-contained file you can open anywhere. No build step, no dependencies, no lock-in. The work is yours.",
+    ],
   ];
   const items = steps
     .map(([t, d], i) => {
@@ -184,8 +195,8 @@ function buildProcess(intent: ParsedIntent, seed: number): string {
       <div style="display:flex;gap:1.5rem;padding:1.5rem 0;border-top:1px solid rgb(0 0 0 / 8%);">
         <span style="font-family:ui-monospace,monospace;font-size:0.8rem;font-weight:500;color:rgb(0 0 0 / 44%);padding-top:0.2rem;">${num}</span>
         <div style="display:flex;flex-direction:column;gap:0.4rem;">
-          <h3 style="margin:0;font-size:1.05rem;font-weight:600;color:#000;">${escape(t)}</h3>
-          <p style="margin:0;font-size:0.95rem;line-height:1.6;color:rgb(0 0 0 / 62%);">${escape(d)}</p>
+          <h3 style="margin:0;font-size:1.05rem;font-weight:600;color:#000;">${escapeHtml(t)}</h3>
+          <p style="margin:0;font-size:0.95rem;line-height:1.6;color:rgb(0 0 0 / 62%);">${escapeHtml(d)}</p>
         </div>
       </div>`;
     })
@@ -217,7 +228,7 @@ function buildFooter(intent: ParsedIntent): string {
   return `
   <footer style="${pad()}display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem;font-size:0.85rem;color:rgb(0 0 0 / 56%);padding-top:2rem;padding-bottom:2rem;border-top:1px solid rgb(0 0 0 / 8%);">
     <div style="display:flex;flex-direction:column;gap:0.5rem;">
-      <span style="font-weight:600;color:#000;">${escape(intent.productName)}</span>
+      <span style="font-weight:600;color:#000;">${escapeHtml(intent.productName)}</span>
       <span>© ${new Date().getFullYear()}. All rights reserved.</span>
     </div>
     <div style="display:flex;gap:2rem;flex-wrap:wrap;">
@@ -246,7 +257,7 @@ function buildHtml(intent: ParsedIntent, seed: number): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${escape(intent.productName)} — ${escape(intent.tagline)}</title>
+<title>${escapeHtml(intent.productName)} — ${escapeHtml(intent.tagline)}</title>
 <style>
   *,*::before,*::after{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -268,10 +279,7 @@ ${body}
 </html>`;
 }
 
-export function generateVersion(
-  prompt: string,
-  id: string = uid(),
-): Version {
+export function generateVersion(prompt: string, id: string = uid()): Version {
   const intent = parsePrompt(prompt);
   const html = buildHtml(intent, hash(prompt));
   const meta: VersionMeta = {

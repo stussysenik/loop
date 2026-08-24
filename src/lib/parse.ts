@@ -1,4 +1,4 @@
-import type { ParsedIntent, PaletteName, SiteType } from "./types";
+import type { PaletteName, ParsedIntent, SiteType } from "./types";
 
 // Deterministic prompt → intent. No model needed: we extract the shape of
 // what the user wants, then the template engine renders it beautifully.
@@ -6,24 +6,70 @@ import type { ParsedIntent, PaletteName, SiteType } from "./types";
 
 const TYPE_HINTS: Record<SiteType, string[]> = {
   saas: [
-    "saas", "app", "software", "platform", "tool", "dashboard", "analytics",
-    "project management", "crm", "ai", "developer", "devtool", "api",
+    "saas",
+    "app",
+    "software",
+    "platform",
+    "tool",
+    "dashboard",
+    "analytics",
+    "project management",
+    "crm",
+    "ai",
+    "developer",
+    "devtool",
+    "api",
   ],
   portfolio: [
-    "portfolio", "studio", "agency", "designer", "developer", "creative",
-    "photographer", "freelancer", "personal", "resume",
+    "portfolio",
+    "studio",
+    "agency",
+    "designer",
+    "developer",
+    "creative",
+    "photographer",
+    "freelancer",
+    "personal",
+    "resume",
   ],
   restaurant: [
-    "restaurant", "cafe", "coffee", "bakery", "bistro", "food", "menu",
-    "pizza", "sushi", "burger", "kitchen", "dining",
+    "restaurant",
+    "cafe",
+    "coffee",
+    "bakery",
+    "bistro",
+    "food",
+    "menu",
+    "pizza",
+    "sushi",
+    "burger",
+    "kitchen",
+    "dining",
   ],
   event: [
-    "event", "conference", "summit", "meetup", "festival", "workshop",
-    "hackathon", "concert", "launch", "ticket",
+    "event",
+    "conference",
+    "summit",
+    "meetup",
+    "festival",
+    "workshop",
+    "hackathon",
+    "concert",
+    "launch",
+    "ticket",
   ],
   product: [
-    "product", "gadget", "watch", "headphone", "speaker", "camera", "shoe",
-    "bottle", "wearable", "hardware", "drone",
+    "product",
+    "gadget",
+    "watch",
+    "headphone",
+    "speaker",
+    "camera",
+    "shoe",
+    "bottle",
+    "wearable",
+    "hardware",
+    "drone",
   ],
 };
 
@@ -38,12 +84,30 @@ const PALETTE_HINTS: Record<PaletteName, string[]> = {
 
 const FEATURE_BANK: Record<SiteType, Array<[string, string]>> = {
   saas: [
-    ["Predictable performance", "P99 latency under 200ms at scale, backed by a public status page and an SLA that means something."],
-    ["SOC 2 compliant", "Enterprise-grade security from day one, audited annually, with a completed SIG Lite questionnaire ready to share."],
-    ["API-first", "Every feature exposed via a clean REST and GraphQL API, with idiomatic SDKs for the languages your team already ships."],
-    ["SSO & SAML", "One-click login with the identity provider your team already uses — SCIM provisioning included."],
-    ["Audit-ready logging", "Every action traced and exportable, so security reviews close in days, not quarters."],
-    ["Contract-friendly", "MSA, DPA and SOW paperwork pre-done. Procurement to production in under a week."],
+    [
+      "Predictable performance",
+      "P99 latency under 200ms at scale, backed by a public status page and an SLA that means something.",
+    ],
+    [
+      "SOC 2 compliant",
+      "Enterprise-grade security from day one, audited annually, with a completed SIG Lite questionnaire ready to share.",
+    ],
+    [
+      "API-first",
+      "Every feature exposed via a clean REST and GraphQL API, with idiomatic SDKs for the languages your team already ships.",
+    ],
+    [
+      "SSO & SAML",
+      "One-click login with the identity provider your team already uses — SCIM provisioning included.",
+    ],
+    [
+      "Audit-ready logging",
+      "Every action traced and exportable, so security reviews close in days, not quarters.",
+    ],
+    [
+      "Contract-friendly",
+      "MSA, DPA and SOW paperwork pre-done. Procurement to production in under a week.",
+    ],
   ],
   portfolio: [
     ["Selected work", "A curated set of projects shipped for ambitious clients."],
@@ -126,8 +190,7 @@ function detectPalette(p: string, seed: number): PaletteName {
       best = name as PaletteName;
     }
   }
-  if (bestScore === 0)
-    return pick(Object.keys(PALETTE_HINTS) as PaletteName[], seed);
+  if (bestScore === 0) return pick(Object.keys(PALETTE_HINTS) as PaletteName[], seed);
   return best;
 }
 
@@ -140,7 +203,10 @@ function extractName(prompt: string): string {
   );
   if (forMatch) return forMatch[1].trim();
   // Fall back to a clean title-case of the first few words.
-  const words = prompt.replace(/[.,!?]/g, "").split(/\s+/).slice(0, 3);
+  const words = prompt
+    .replace(/[.,!?]/g, "")
+    .split(/\s+/)
+    .slice(0, 3);
   return words.length ? words.join(" ") : "Acme";
 }
 

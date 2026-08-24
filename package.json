@@ -7,6 +7,9 @@
     "dev": "vinxi dev",
     "build": "vinxi build",
     "start": "vinxi start",
+    "check": "biome check --write --no-errors-on-unmatched",
+    "format": "biome format --write --no-errors-on-unmatched",
+    "lint": "biome lint --write --no-errors-on-unmatched",
     "prepare": "sh scripts/prepare.sh",
     "release": "semantic-release"
   },
@@ -20,6 +23,7 @@
     "vinxi": "^0.5.3"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.5.10",
     "@commitlint/cli": "^19.6.1",
     "@commitlint/config-conventional": "^19.6.0",
     "@semantic-release/changelog": "^6.0.3",

@@ -5,11 +5,7 @@
 // every other method must return a Response.
 
 import type { APIEvent } from "@solidjs/start/server";
-import {
-  createProject,
-  listProjects,
-  setActiveProject,
-} from "~/lib/repo";
+import { createProject, listProjects, setActiveProject } from "~/lib/repo";
 
 export async function GET() {
   return { projects: listProjects() };
@@ -22,7 +18,7 @@ export async function POST(event: APIEvent) {
     return new Response(JSON.stringify({ error: "prompt required" }), {
       status: 400,
       headers: { "content-type": "application/json" },
-  });
+    });
   }
   const name = body.name ?? extractName(prompt);
   const project = createProject(name, prompt);
@@ -38,6 +34,9 @@ export async function POST(event: APIEvent) {
 function extractName(prompt: string): string {
   const quoted = prompt.match(/["“']([^"”']+)["”']/);
   if (quoted) return quoted[1].trim();
-  const words = prompt.replace(/[.,!?]/g, "").split(/\s+/).slice(0, 3);
+  const words = prompt
+    .replace(/[.,!?]/g, "")
+    .split(/\s+/)
+    .slice(0, 3);
   return words.join(" ") || "Untitled project";
 }

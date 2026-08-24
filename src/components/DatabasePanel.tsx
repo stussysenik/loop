@@ -6,15 +6,17 @@ import type { Project, Version } from "~/lib/types";
 // marked inline; records are grouped by proximity, not boxed into cards.
 
 export function DatabasePanel(props: { projects: Project[] }) {
-  const totalVersions = () =>
-    props.projects.reduce((sum, p) => sum + p.versions.length, 0);
+  const totalVersions = () => props.projects.reduce((sum, p) => sum + p.versions.length, 0);
   const totalSize = () => {
     const bytes = new Blob([JSON.stringify(props.projects)]).size;
     return bytes > 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${bytes} B`;
   };
 
   function strip(html: string): string {
-    return html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    return html
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
   }
 
   return (
@@ -24,8 +26,7 @@ export function DatabasePanel(props: { projects: Project[] }) {
           <h2 class="text-[14px] font-medium text-ink-900">Database</h2>
           <p class="text-[12px] text-ink-300">
             {props.projects.length} project
-            {props.projects.length === 1 ? "" : "s"} · {totalVersions()}{" "}
-            versions · {totalSize()}
+            {props.projects.length === 1 ? "" : "s"} · {totalVersions()} versions · {totalSize()}
           </p>
         </div>
         <span class="rounded bg-ink-50 px-2.5 py-1 font-mono text-[11px] text-ink-500">
@@ -47,12 +48,8 @@ export function DatabasePanel(props: { projects: Project[] }) {
               <div>
                 <div class="flex items-center justify-between gap-4 px-5 py-3">
                   <div class="min-w-0">
-                    <div class="truncate text-[13px] font-medium text-ink-900">
-                      {p.name}
-                    </div>
-                    <div class="truncate font-mono text-[11px] text-ink-300">
-                      {p.id}
-                    </div>
+                    <div class="truncate text-[13px] font-medium text-ink-900">{p.name}</div>
+                    <div class="truncate font-mono text-[11px] text-ink-300">{p.id}</div>
                   </div>
                   <span class="shrink-0 rounded bg-ink-50 px-2 py-0.5 font-mono text-[10px] text-ink-500">
                     {p.versions.length} v
@@ -71,9 +68,7 @@ export function DatabasePanel(props: { projects: Project[] }) {
                       <span class="w-14 shrink-0 rounded bg-ink-50 px-1.5 py-0.5 text-center font-mono text-[10px] text-ink-500">
                         {v.meta.palette}
                       </span>
-                      <span class="min-w-0 flex-1 truncate text-ink-700">
-                        {v.prompt}
-                      </span>
+                      <span class="min-w-0 flex-1 truncate text-ink-700">{v.prompt}</span>
                       <span class="hidden shrink-0 font-mono text-[10px] text-ink-300 sm:block">
                         {strip(v.html).slice(0, 40)}…
                       </span>

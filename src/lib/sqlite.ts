@@ -5,9 +5,9 @@
 // Server-only: better-sqlite3 is a native module that cannot run in the browser,
 // so this module is imported exclusively by API routes (see src/routes/api/*).
 
-import Database from "better-sqlite3";
-import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import Database from "better-sqlite3";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 

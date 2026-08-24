@@ -7,11 +7,7 @@ import "./app.css";
 export default function App() {
   return (
     <MetaProvider>
-      <Router
-        root={(props) => (
-          <Suspense>{props.children}</Suspense>
-        )}
-      >
+      <Router root={(props) => <Suspense>{props.children}</Suspense>}>
         <FileRoutes />
       </Router>
     </MetaProvider>

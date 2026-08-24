@@ -1,20 +1,9 @@
 // Core domain types for the Loop generation harness.
 // Everything flows through these shapes — DB, generator, UI.
 
-export type PaletteName =
-  | "indigo"
-  | "emerald"
-  | "rose"
-  | "amber"
-  | "slate"
-  | "sky";
+export type PaletteName = "indigo" | "emerald" | "rose" | "amber" | "slate" | "sky";
 
-export type SiteType =
-  | "saas"
-  | "portfolio"
-  | "restaurant"
-  | "event"
-  | "product";
+export type SiteType = "saas" | "portfolio" | "restaurant" | "event" | "product";
 
 export interface Palette {
   name: PaletteName;
