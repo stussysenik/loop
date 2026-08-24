@@ -1,0 +1,1 @@
+cd solidstart && pnpm -s build

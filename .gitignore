@@ -3,3 +3,8 @@ node_modules
 .output
 *.local
 .DS_Store
+
+# SQLite database (generated at runtime from loop.db)
+loop.db
+loop.db-shm
+loop.db-wal
