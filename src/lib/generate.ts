@@ -225,10 +225,6 @@ function buildFooter(intent: ParsedIntent): string {
       <a href="#process" style="color:inherit;text-decoration:none;">Process</a>
       <a href="#contact" style="color:inherit;text-decoration:none;">Contact</a>
     </div>
-    <div style="margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid rgb(0 0 0 / 7%);display:flex;align-items:center;gap:0.5rem;font-family:ui-monospace,monospace;font-size:0.72rem;color:rgb(0 0 0 / 38%);">
-      <span aria-hidden="true" style="font-size:0.8rem;">◇</span>
-      <span>Generated with lean4</span>
-    </div>
   </footer>`;
 }
 

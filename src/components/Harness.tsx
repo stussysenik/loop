@@ -19,11 +19,11 @@ import {
 // prompt so you always pick a project before generating.
 
 const EXAMPLE_PROMPTS = [
-  "A landing page for a coffee subscription called Roastly",
-  "A portfolio site for a designer named Mira",
+  "A landing page for a devtool called Compass",
+  "A product page for a cybersecurity platform called Vault",
   "A SaaS analytics dashboard called Beacon",
-  "A restaurant page for a bistro called Lumière",
-  "A product page for wireless headphones called Aura",
+  "A landing page for an AI infrastructure startup called Meridian",
+  "A platform page for a fintech API called Northstar",
 ];
 
 export function Harness() {

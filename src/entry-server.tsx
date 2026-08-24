@@ -21,10 +21,10 @@ export default createHandler(() => (
             href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
             rel="stylesheet"
           />
-          <title>Loop — generate beautiful one-page sites</title>
+          <title>Loop — the page you send into the room</title>
           <meta
             name="description"
-            content="Describe what you want. Get a designed, self-contained one-page site in seconds. Version it, export it, own it."
+            content="Loop does one thing well: turn one sentence into a sharp, self-contained page. The deal asset a founder trusts at six figures. One click, fully versioned, no lock-in."
           />
           {assets}
         </head>

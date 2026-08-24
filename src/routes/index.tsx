@@ -19,7 +19,7 @@ const STEPS = [
   },
   {
     n: "02",
-    t: "lean4 generates",
+    t: "One click. One page.",
     d: "A complete, self-contained site on every run. Each is a new, versioned generation — nothing is ever lost.",
   },
   {
@@ -40,15 +40,15 @@ export default function Home() {
       <section class="border-b border-ink-100">
         <div class="mx-auto max-w-5xl px-6 pb-20 pt-28">
           <p class="text-[12px] font-medium text-ink-500">
-            Managed one-page SaaS · lean4 generations · versioned by default
+            One thing, done well.
           </p>
           <h1 class="mt-4 max-w-[18ch] text-4xl font-semibold leading-[1.05] tracking-tight text-ink-900 sm:text-6xl">
-            Describe it. Get a designed site, every time.
+            The page you send into the room.
           </h1>
           <p class="mt-6 max-w-prose text-lg leading-relaxed text-ink-700">
-            Loop is the managed harness that turns a sentence into a
-            beautiful, self-contained website. lean4 generates each version —
-            yours to preview, keep, and export. One loop, constant value.
+            Loop turns one sentence into a sharp, self-contained page —
+            the deal asset a founder trusts at six figures. One click.
+            Fully versioned, no lock-in. Describe it, and it is yours.
           </p>
           <div class="mt-8 flex flex-wrap items-center gap-3">
             <a
@@ -121,7 +121,7 @@ export default function Home() {
             Loop
           </div>
           <p class="text-[12px] text-ink-300">
-            Loop · the managed one-page harness. lean4 generations, versioned by default.
+            Loop · one thing, done well. Versioned by default.
           </p>
         </div>
       </footer>
