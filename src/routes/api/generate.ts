@@ -12,7 +12,9 @@ import type { APIEvent } from "@solidjs/start/server";
 import { SYSTEM_PROMPT } from "~/lib/prompt";
 
 const CEREBRAS_BASE = "https://api.cerebras.ai/v1";
-const MODEL = "llama3.1-70b";
+// Model is env-overridable; default is the strongest available instruct model
+// on this Cerebras key. (The old "llama3.1-70b" never existed on the account.)
+const MODEL = process.env.CEREBRAS_MODEL ?? "gpt-oss-120b";
 
 export async function POST(event: APIEvent) {
   const body = await event.request.json();
