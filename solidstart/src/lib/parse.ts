@@ -36,7 +36,7 @@ const PALETTE_HINTS: Record<PaletteName, string[]> = {
   sky: ["sky", "blue", "calm", "water", "travel", "fresh", "air"],
 };
 
-const FEATURE_BANK: Record<SiteType, string[][]> = {
+const FEATURE_BANK: Record<SiteType, Array<[string, string]>> = {
   saas: [
     ["Lightning fast", "Built on edge infrastructure, sub-50ms responses worldwide."],
     ["Team collaboration", "Real-time multiplayer editing and comments built in."],
@@ -158,7 +158,7 @@ export function parsePrompt(raw: string): ParsedIntent {
     siteType,
     palette,
     mood: seed % 2 === 0 ? "confident" : "warm",
-    features: features.map((f) => `${f[0]}|${f[1]}`),
+    features,
     cta: CTA_BY_TYPE[siteType],
   };
 }

@@ -6,54 +6,33 @@ export default {
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
         mono: ["JetBrains Mono", "ui-monospace", "monospace"],
-        display: ["Cal Sans", "Inter", "system-ui", "sans-serif"],
       },
       colors: {
+        // Pure neutral system. Ink is black at varying alpha over a white
+        // canvas — no tinted grays, no warm/cool casts. See the
+        // scandinavian-design skill for the rationale and contrast rungs.
+        canvas: "#ffffff",
         ink: {
-          50: "#fafafa",
-          100: "#f5f5f4",
-          200: "#e7e5e4",
-          300: "#d6d3d1",
-          400: "#a8a29e",
-          500: "#78716c",
-          600: "#57534e",
-          700: "#44403c",
-          800: "#292524",
-          900: "#1c1917",
-          950: "#0c0a09",
-        },
-        accent: {
-          DEFAULT: "#6366f1",
-          soft: "#818cf8",
-          deep: "#4f46e5",
+          DEFAULT: "#000000", // primary ink
+          900: "#000000",
+          700: "rgb(0 0 0 / 68%)", // body text
+          500: "rgb(0 0 0 / 44%)", // metadata / tertiary
+          300: "rgb(0 0 0 / 28%)", // faint
+          100: "rgb(0 0 0 / 10%)", // borders
+          50: "rgb(0 0 0 / 5%)", // hover fill
         },
       },
-      animation: {
-        "fade-in": "fade-in 0.4s ease-out both",
-        "slide-up": "slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both",
-        "pulse-soft": "pulse-soft 2.4s ease-in-out infinite",
-        shimmer: "shimmer 2s linear infinite",
+      borderRadius: {
+        // Restrained radii. One scale, used consistently.
+        lg: "10px",
+        xl: "14px",
+        "2xl": "18px",
       },
-      keyframes: {
-        "fade-in": {
-          "0%": { opacity: 0 },
-          "100%": { opacity: 1 },
-        },
-        "slide-up": {
-          "0%": { opacity: 0, transform: "translateY(12px)" },
-          "100%": { opacity: 1, transform: "translateY(0)" },
-        },
-        "pulse-soft": {
-          "0%, 100%": { opacity: 1 },
-          "50%": { opacity: 0.6 },
-        },
-        shimmer: {
-          "0%": { backgroundPosition: "-200% 0" },
-          "100%": { backgroundPosition: "200% 0" },
-        },
+      maxWidth: {
+        prose: "68ch",
       },
-      boxShadow: {
-        glow: "0 0 0 1px rgba(99,102,241,0.2), 0 8px 30px -8px rgba(99,102,241,0.35)",
+      transitionTimingFunction: {
+        swift: "cubic-bezier(0.16, 1, 0.3, 1)",
       },
     },
   },

@@ -10,30 +10,22 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-white text-ink-700 antialiased;
+    @apply bg-white text-[rgb(0_0_0/68%)] antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
   ::selection {
-    @apply bg-accent/30 text-ink-900;
+    @apply bg-[rgb(0_0_0/8%)] text-black;
+  }
+  /* Focus ring: a single neutral outline, never a colored glow. */
+  :focus-visible {
+    outline: 2px solid black;
+    outline-offset: 2px;
   }
 }
 
 @layer utilities {
-  .glass {
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(14px) saturate(140%);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
-  }
-  .grid-bg {
-    background-image:
-      linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
-    background-size: 48px 48px;
-  }
-  .text-gradient {
-    background: linear-gradient(135deg, #6366f1 0%, #818cf8 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  /* A very quiet band fill for alternating chapters. ~3% black. */
+  .band {
+    background-color: rgb(0 0 0 / 3%);
   }
 }

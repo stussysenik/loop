@@ -35,7 +35,7 @@ export interface ParsedIntent {
   siteType: SiteType;
   palette: PaletteName;
   mood: string;
-  features: string[];
+  features: Array<[title: string, body: string]>;
   cta: string;
 }
 
