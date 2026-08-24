@@ -7,6 +7,7 @@ import {
   regenerate,
   setActive,
   setVersion,
+  streamGenerate,
 } from "~/lib/api";
 import type { Project, Version } from "~/lib/types";
 
@@ -32,6 +33,9 @@ export function Harness() {
   const [prompt, setPrompt] = createSignal("");
   const [busy, setBusy] = createSignal(false);
   const [error, setError] = createSignal<string | null>(null);
+  // Accumulated HTML while a generation streams in, so the preview fills in
+  // token by token. Null when idle.
+  const [streamingHtml, setStreamingHtml] = createSignal<string | null>(null);
 
   const active = () => projects()?.find((p) => p.id === activeId()) ?? null;
   const versions = () => active()?.versions ?? [];
@@ -45,15 +49,22 @@ export function Harness() {
     if (!text || busy()) return;
     setBusy(true);
     setError(null);
+    setStreamingHtml(null);
     try {
+      // Stream the generation into a live preview, then persist the finished
+      // document as a versioned project.
+      const html = await streamGenerate(text, setStreamingHtml);
       const a = active();
-      const project = a ? await regenerate(a.id, text) : await createProject(text);
+      const project = a
+        ? await regenerate(a.id, text, html)
+        : await createProject(text, undefined, html);
       setActiveId(project.id);
       await refetch();
       setPrompt("");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Generation failed");
     } finally {
+      setStreamingHtml(null);
       setBusy(false);
     }
   }
@@ -158,7 +169,10 @@ export function Harness() {
           </p>
         </Show>
 
-        <Show when={current()} fallback={<EmptyPreview />}>
+        <Show when={streamingHtml()} fallback={null}>
+          {(html) => <Preview version={{ html: html() }} streaming />}
+        </Show>
+        <Show when={!streamingHtml() && current()} fallback={<EmptyPreview />}>
           {(v) => <Preview version={v()} />}
         </Show>
       </div>
@@ -261,7 +275,11 @@ function VersionRail(props: {
   );
 }
 
-function Preview(props: { version: Version }) {
+function Preview(props: {
+  version: Pick<Version, "html"> & Partial<Pick<Version, "meta">>;
+  streaming?: boolean;
+}) {
+  const title = () => props.version.meta?.title?.toLowerCase().replace(/\s+/g, "") ?? "generating";
   return (
     <div class="overflow-hidden rounded-xl border border-ink-100">
       <div class="flex items-center justify-between gap-3 border-b border-ink-100 bg-white px-4 py-2.5">
@@ -271,21 +289,34 @@ function Preview(props: { version: Version }) {
             <span class="h-2.5 w-2.5 rounded-full bg-ink-100" />
             <span class="h-2.5 w-2.5 rounded-full bg-ink-100" />
           </div>
-          <span class="font-mono text-[12px] text-ink-300">
-            {props.version.meta.title.toLowerCase().replace(/\s+/g, "")}.html
-          </span>
+          <span class="font-mono text-[12px] text-ink-300">{title()}.html</span>
         </div>
         <div class="flex items-center gap-2">
-          <span class="rounded bg-ink-50 px-2 py-1 font-mono text-[11px] text-ink-500">
-            {props.version.meta.siteType} · {props.version.meta.palette}
-          </span>
-          <button
-            type="button"
-            onClick={() => exportVersion(props.version)}
-            class="rounded-md bg-ink-900 px-3 py-1.5 text-[12px] font-medium text-white transition hover:bg-black"
+          <Show
+            when={!props.streaming}
+            fallback={
+              <span class="inline-flex items-center gap-1.5 rounded bg-ink-50 px-2 py-1 font-mono text-[11px] text-ink-500">
+                <Spinner /> Generating
+              </span>
+            }
           >
-            Export code
-          </button>
+            <span class="rounded bg-ink-50 px-2 py-1 font-mono text-[11px] text-ink-500">
+              {props.version.meta?.siteType} · {props.version.meta?.palette}
+            </span>
+            <button
+              type="button"
+              onClick={() =>
+                exportVersion({
+                  id: "",
+                  html: props.version.html,
+                  meta: { title: props.version.meta?.title ?? "site" },
+                })
+              }
+              class="rounded-md bg-ink-900 px-3 py-1.5 text-[12px] font-medium text-white transition hover:bg-black"
+            >
+              Export code
+            </button>
+          </Show>
         </div>
       </div>
       <div class="bg-ink-50 p-1">

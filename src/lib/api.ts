@@ -23,20 +23,82 @@ export async function fetchProjects(): Promise<Project[]> {
   return data.projects;
 }
 
-export async function createProject(prompt: string, name?: string): Promise<Project> {
+export async function createProject(
+  prompt: string,
+  name?: string,
+  html?: string,
+  meta?: Project["versions"][number]["meta"],
+): Promise<Project> {
   const data = await request<{ project: Project }>("/api/projects", {
     method: "POST",
-    body: JSON.stringify({ prompt, name }),
+    body: JSON.stringify({ prompt, name, html, meta }),
   });
   return data.project;
 }
 
-export async function regenerate(id: string, prompt: string): Promise<Project> {
+export async function regenerate(
+  id: string,
+  prompt: string,
+  html?: string,
+  meta?: Project["versions"][number]["meta"],
+): Promise<Project> {
   const data = await request<{ project: Project }>(`/api/projects/${id}`, {
     method: "POST",
-    body: JSON.stringify({ prompt }),
+    body: JSON.stringify({ prompt, html, meta }),
   });
   return data.project;
+}
+
+/**
+ * Stream a generation from the Cerebras endpoint. `onChunk` receives the
+ * accumulated HTML as it arrives (for a live preview); resolves with the full
+ * document once the stream closes. Throws on a non-SSE error response.
+ */
+export async function streamGenerate(
+  prompt: string,
+  onChunk: (accumulated: string) => void,
+): Promise<string> {
+  const res = await fetch("/api/generate", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ prompt }),
+  });
+  if (!res.ok || !res.body) {
+    const detail = await res.text().catch(() => "");
+    throw new Error(`${res.status} ${res.statusText} ${detail}`.trim());
+  }
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let accumulated = "";
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    let idx = buffer.indexOf("\n");
+    while (idx !== -1) {
+      const line = buffer.slice(0, idx);
+      buffer = buffer.slice(idx + 1);
+      if (!line.startsWith("data:")) {
+        idx = buffer.indexOf("\n");
+        continue;
+      }
+      const payload = line.slice(5).trim();
+      if (payload === "[DONE]") break;
+      try {
+        const json = JSON.parse(payload);
+        const delta: string | undefined = json.choices?.[0]?.delta?.content;
+        if (delta) {
+          accumulated += delta;
+          onChunk(accumulated);
+        }
+      } catch {
+        // Ignore keep-alive comments and non-JSON lines.
+      }
+      idx = buffer.indexOf("\n");
+    }
+  }
+  return accumulated;
 }
 
 export async function setActive(id: string): Promise<void> {

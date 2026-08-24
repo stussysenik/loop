@@ -194,7 +194,7 @@ function detectPalette(p: string, seed: number): PaletteName {
   return best;
 }
 
-function extractName(prompt: string): string {
+export function extractName(prompt: string): string {
   // Try to grab a quoted name or a capitalized phrase.
   const quoted = prompt.match(/["“']([^"”']+)["”']/);
   if (quoted) return quoted[1].trim();
