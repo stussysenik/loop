@@ -133,20 +133,21 @@ function buildShowcase(intent: ParsedIntent, seed: number): string {
         <h2 style="margin:0;font-size:clamp(1.5rem, 3vw, 2.25rem);font-weight:600;letter-spacing:-0.02em;color:#000;line-height:1.1;">A single page, considered down to the last detail.</h2>
         <p style="margin:0;font-size:1rem;line-height:1.65;color:rgb(0 0 0 / 64%);">${escape(body)}</p>
       </div>
-      <div style="grid-column:span 5;border:1px solid rgb(0 0 0 / 10%);border-radius:10px;padding:2.5rem;display:flex;flex-direction:column;gap:1.25rem;background:#fff;">
-        <div style="display:flex;flex-direction:column;gap:0.25rem;">
-          <span style="font-size:0.75rem;color:rgb(0 0 0 / 44%);">Engagement</span>
-          <span style="font-size:2rem;font-weight:600;color:#000;letter-spacing:-0.02em;">+42%</span>
+      <div style="grid-column:span 5;border:1px solid rgb(0 0 0 / 10%);border-radius:10px;padding:2.5rem;display:flex;flex-direction:column;gap:1.5rem;background:#fff;">
+        <p style="margin:0;font-size:0.75rem;font-weight:500;letter-spacing:0.04em;color:rgb(0 0 0 / 44%);">Engagement</p>
+        <div style="display:flex;flex-direction:column;gap:0.35rem;">
+          <span style="font-size:1rem;font-weight:600;color:#000;">One page, end to end</span>
+          <span style="font-size:0.9rem;color:rgb(0 0 0 / 56%);">Strategy, design and delivery scoped to a single self-contained page.</span>
         </div>
         <div style="height:1px;background:rgb(0 0 0 / 8%);"></div>
-        <div style="display:flex;flex-direction:column;gap:0.25rem;">
-          <span style="font-size:0.75rem;color:rgb(0 0 0 / 44%);">Time to ship</span>
-          <span style="font-size:2rem;font-weight:600;color:#000;letter-spacing:-0.02em;">3 weeks</span>
+        <div style="display:flex;flex-direction:column;gap:0.35rem;">
+          <span style="font-size:1rem;font-weight:600;color:#000;">Two to four weeks</span>
+          <span style="font-size:0.9rem;color:rgb(0 0 0 / 56%);">A clear timeline, one revision loop, and a file you ship the same day.</span>
         </div>
         <div style="height:1px;background:rgb(0 0 0 / 8%);"></div>
-        <div style="display:flex;flex-direction:column;gap:0.25rem;">
-          <span style="font-size:0.75rem;color:rgb(0 0 0 / 44%);">Return clients</span>
-          <span style="font-size:2rem;font-weight:600;color:#000;letter-spacing:-0.02em;">8 in 10</span>
+        <div style="display:flex;flex-direction:column;gap:0.35rem;">
+          <span style="font-size:1rem;font-weight:600;color:#000;">Yours to keep</span>
+          <span style="font-size:0.9rem;color:rgb(0 0 0 / 56%);">No build step, no lock-in. One file that opens anywhere, forever.</span>
         </div>
       </div>
     </div>

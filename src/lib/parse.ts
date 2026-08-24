@@ -38,12 +38,12 @@ const PALETTE_HINTS: Record<PaletteName, string[]> = {
 
 const FEATURE_BANK: Record<SiteType, Array<[string, string]>> = {
   saas: [
-    ["Lightning fast", "Built on edge infrastructure, sub-50ms responses worldwide."],
-    ["Team collaboration", "Real-time multiplayer editing and comments built in."],
-    ["SOC 2 compliant", "Enterprise-grade security from day one, audited annually."],
-    ["API-first", "Every feature exposed via a clean REST and GraphQL API."],
-    ["Smart analytics", "Understand usage with privacy-first product analytics."],
-    ["SSO & SAML", "One-click login with the identity provider your team already uses."],
+    ["Predictable performance", "P99 latency under 200ms at scale, backed by a public status page and an SLA that means something."],
+    ["SOC 2 compliant", "Enterprise-grade security from day one, audited annually, with a completed SIG Lite questionnaire ready to share."],
+    ["API-first", "Every feature exposed via a clean REST and GraphQL API, with idiomatic SDKs for the languages your team already ships."],
+    ["SSO & SAML", "One-click login with the identity provider your team already uses — SCIM provisioning included."],
+    ["Audit-ready logging", "Every action traced and exportable, so security reviews close in days, not quarters."],
+    ["Contract-friendly", "MSA, DPA and SOW paperwork pre-done. Procurement to production in under a week."],
   ],
   portfolio: [
     ["Selected work", "A curated set of projects shipped for ambitious clients."],
@@ -72,7 +72,7 @@ const FEATURE_BANK: Record<SiteType, Array<[string, string]>> = {
 };
 
 const CTA_BY_TYPE: Record<SiteType, string> = {
-  saas: "Start free trial",
+  saas: "Book a demo",
   portfolio: "View case studies",
   restaurant: "Reserve a table",
   event: "Get your ticket",
