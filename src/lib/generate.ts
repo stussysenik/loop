@@ -61,37 +61,108 @@ function hash(str: string): number {
   return Math.abs(h);
 }
 
+// Curated high-res imagery for generated sites, categorized by industry/type
+const CURATED_IMAGES = {
+  saas: {
+    hero: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
+    showcase:
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+    avatar:
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&h=160&q=80",
+  },
+  product: {
+    hero: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1400&q=80",
+    showcase:
+      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
+    avatar:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&h=160&q=80",
+  },
+  portfolio: {
+    hero: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=80",
+    showcase:
+      "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80",
+    avatar:
+      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=160&h=160&q=80",
+  },
+  restaurant: {
+    hero: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80",
+    showcase:
+      "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80",
+    avatar:
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&h=160&q=80",
+  },
+  event: {
+    hero: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1400&q=80",
+    showcase:
+      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80",
+    avatar:
+      "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=160&h=160&q=80",
+  },
+};
+
+function getImages(siteType: string) {
+  const key =
+    (siteType.toLowerCase() as keyof typeof CURATED_IMAGES) in CURATED_IMAGES
+      ? (siteType.toLowerCase() as keyof typeof CURATED_IMAGES)
+      : "saas";
+  return CURATED_IMAGES[key];
+}
+
 function buildNav(intent: ParsedIntent, seed: number): string {
-  const sections = ["work", "process", "contact"];
+  const sections = ["features", "showcase", "process", "contact"];
   const links = sections
     .map(
       (s) =>
-        `<a href="#${s}" style="color:inherit;text-decoration:none;font-size:0.9rem;font-weight:500;letter-spacing:0.01em;">${s}</a>`,
+        `<a href="#${s}" style="color:inherit;text-decoration:none;font-size:0.9rem;font-weight:500;letter-spacing:0.01em;text-transform:capitalize;">${s}</a>`,
     )
     .join("");
   return `
-  <div style="${pad()}display:flex;align-items:center;justify-content:space-between;padding-top:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid rgb(0 0 0 / 8%);">
-    <a href="#top" style="font-weight:600;color:#000;text-decoration:none;font-size:1rem;letter-spacing:-0.01em;">${escapeHtml(intent.productName)}</a>
+  <!-- SECTION_START:nav -->
+  <header data-section="nav" style="${pad()}display:flex;align-items:center;justify-content:space-between;padding-top:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid rgb(0 0 0 / 8%);background:#ffffff;position:sticky;top:0;z-index:20;">
+    <a href="#top" style="font-weight:600;color:#000;text-decoration:none;font-size:1.05rem;letter-spacing:-0.01em;display:flex;align-items:center;gap:0.5rem;">
+      <span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#000;"></span>
+      ${escapeHtml(intent.productName)}
+    </a>
     <nav style="display:flex;gap:2rem;align-items:center;">${links}</nav>
-  </div>`;
+  </header>
+  <!-- SECTION_END:nav -->`;
 }
 
 function buildHero(intent: ParsedIntent, seed: number): string {
   const lead = pick(LOREM.lead, seed);
+  const imgs = getImages(intent.siteType);
   return `
-  <section id="top" style="${pad()}display:flex;flex-direction:column;justify-content:center;min-height:70vh;gap:2rem;">
-    <p style="margin:0;font-size:0.8rem;font-weight:500;letter-spacing:0.04em;color:rgb(0 0 0 / 44%);">${intent.siteType.toUpperCase() === "SAAS" ? "Product" : "Studio"} · Established 2024</p>
-    <h1 style="margin:0;font-size:clamp(2.75rem, 6vw, 5rem);line-height:1.02;font-weight:600;letter-spacing:-0.03em;color:#000;max-width:18ch;">
-      ${escapeHtml(intent.tagline)}
-    </h1>
-    <p style="margin:0;font-size:clamp(1.05rem, 2vw, 1.25rem);line-height:1.6;color:rgb(0 0 0 / 64%);max-width:52ch;">
-      ${lead}
-    </p>
-    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:0.5rem;">
-      <a href="#contact" style="padding:0.9rem 1.8rem;border-radius:8px;background:#000;color:#fff;font-weight:500;text-decoration:none;font-size:0.95rem;">${intent.cta}</a>
-      <a href="#work" style="padding:0.9rem 1.8rem;border-radius:8px;background:transparent;color:#000;font-weight:500;text-decoration:none;font-size:0.95rem;border:1px solid rgb(0 0 0 / 14%);">See the work</a>
+  <!-- SECTION_START:hero -->
+  <section data-section="hero" id="top" style="${pad()}display:flex;flex-direction:column;justify-content:center;gap:2.5rem;">
+    <div style="display:flex;flex-direction:column;gap:1.25rem;max-width:56ch;">
+      <div style="display:inline-flex;align-items:center;gap:0.5rem;width:fit-content;padding:0.35rem 0.75rem;border-radius:6px;background:rgb(0 0 0 / 4%);border:1px solid rgb(0 0 0 / 8%);">
+        <span style="width:6px;height:6px;border-radius:50%;background:#000;"></span>
+        <span style="font-size:0.75rem;font-weight:500;letter-spacing:0.03em;color:rgb(0 0 0 / 64%);text-transform:uppercase;">${intent.siteType} Platform · v2.4</span>
+      </div>
+      <h1 style="margin:0;font-size:clamp(2.75rem, 6vw, 4.75rem);line-height:1.03;font-weight:600;letter-spacing:-0.03em;color:#000;">
+        ${escapeHtml(intent.tagline)}
+      </h1>
+      <p style="margin:0;font-size:clamp(1.05rem, 2vw, 1.25rem);line-height:1.6;color:rgb(0 0 0 / 64%);">
+        ${lead}
+      </p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:0.5rem;align-items:center;">
+        <a href="#contact" style="padding:0.85rem 1.75rem;border-radius:8px;background:#000;color:#fff;font-weight:500;text-decoration:none;font-size:0.95rem;transition:transform 0.15s ease;">${intent.cta}</a>
+        <a href="#features" style="padding:0.85rem 1.75rem;border-radius:8px;background:transparent;color:#000;font-weight:500;text-decoration:none;font-size:0.95rem;border:1px solid rgb(0 0 0 / 14%);">Explore architecture</a>
+      </div>
     </div>
-  </section>`;
+    
+    <!-- Hero Media Frame -->
+    <div style="border-radius:12px;overflow:hidden;border:1px solid rgb(0 0 0 / 10%);background:rgb(0 0 0 / 2%);">
+      <div style="padding:0.75rem 1rem;border-bottom:1px solid rgb(0 0 0 / 8%);display:flex;align-items:center;gap:0.5rem;background:#ffffff;">
+        <span style="width:8px;height:8px;border-radius:50%;background:rgb(0 0 0 / 15%);"></span>
+        <span style="width:8px;height:8px;border-radius:50%;background:rgb(0 0 0 / 15%);"></span>
+        <span style="width:8px;height:8px;border-radius:50%;background:rgb(0 0 0 / 15%);"></span>
+        <span style="font-family:ui-monospace,monospace;font-size:0.75rem;color:rgb(0 0 0 / 44%);margin-left:0.5rem;">${escapeHtml(intent.productName.toLowerCase())}.internal/dashboard</span>
+      </div>
+      <img src="${imgs.hero}" alt="${escapeHtml(intent.productName)} Overview" loading="lazy" style="width:100%;height:auto;max-height:540px;object-fit:cover;display:block;" />
+    </div>
+  </section>
+  <!-- SECTION_END:hero -->`;
 }
 
 function buildFeatures(intent: ParsedIntent, seed: number): string {
@@ -101,8 +172,8 @@ function buildFeatures(intent: ParsedIntent, seed: number): string {
       const num = String(i + 1).padStart(2, "0");
       const copy = pick(LOREM.body, seed + i + 3);
       return `
-      <div style="padding:1.75rem 0;display:flex;flex-direction:column;gap:0.75rem;border-bottom:1px solid rgb(0 0 0 / 8%);">
-        <span style="font-family:ui-monospace,monospace;font-size:0.75rem;font-weight:500;color:rgb(0 0 0 / 44%);">${num}</span>
+      <div style="padding:2rem;display:flex;flex-direction:column;gap:0.75rem;border:1px solid rgb(0 0 0 / 8%);border-radius:10px;background:#ffffff;">
+        <span style="font-family:ui-monospace,monospace;font-size:0.75rem;font-weight:600;color:rgb(0 0 0 / 44%);">${num}</span>
         <h3 style="margin:0;font-size:1.15rem;font-weight:600;color:#000;">${escapeHtml(title)}</h3>
         <p style="margin:0;font-size:0.95rem;line-height:1.65;color:rgb(0 0 0 / 64%);">${escapeHtml(copy)}</p>
       </div>`;
@@ -110,82 +181,95 @@ function buildFeatures(intent: ParsedIntent, seed: number): string {
     .join("\n");
 
   return `
-  <section id="work" style="${pad()}display:flex;flex-direction:column;gap:3rem;">
-    <div style="display:flex;flex-direction:column;gap:1rem;max-width:52ch;">
-      <p style="margin:0;font-size:0.8rem;font-weight:500;letter-spacing:0.04em;color:rgb(0 0 0 / 44%);">What we do</p>
-      <h2 style="margin:0;font-size:clamp(1.75rem, 3.5vw, 2.5rem);font-weight:600;letter-spacing:-0.02em;color:#000;line-height:1.1;">${escapeHtml(intent.productName)} is built around a small set of commitments.</h2>
+  <!-- SECTION_START:features -->
+  <section data-section="features" id="features" style="${pad()}display:flex;flex-direction:column;gap:3rem;background:rgb(0 0 0 / 2%);">
+    <div style="display:flex;flex-direction:column;gap:0.75rem;max-width:52ch;">
+      <p style="margin:0;font-size:0.8rem;font-weight:500;letter-spacing:0.04em;color:rgb(0 0 0 / 44%);text-transform:uppercase;">Capabilities</p>
+      <h2 style="margin:0;font-size:clamp(1.75rem, 3.5vw, 2.5rem);font-weight:600;letter-spacing:-0.02em;color:#000;line-height:1.1;">Built for enterprise resilience.</h2>
       <p style="margin:0;font-size:1.05rem;line-height:1.65;color:rgb(0 0 0 / 64%);">${escapeHtml(body)}</p>
     </div>
-    <div style="display:flex;flex-direction:column;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:1.25rem;">
       ${cards}
     </div>
-  </section>`;
+  </section>
+  <!-- SECTION_END:features -->`;
 }
 
 function buildShowcase(intent: ParsedIntent, seed: number): string {
   const body = pick(LOREM.body, seed + 2);
+  const imgs = getImages(intent.siteType);
   return `
-  <section style="${pad()}background:rgb(0 0 0 / 3%);">
-    <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem;align-items:start;">
-      <div style="grid-column:span 7;display:flex;flex-direction:column;gap:1.25rem;">
-        <p style="margin:0;font-size:0.8rem;font-weight:500;letter-spacing:0.04em;color:rgb(0 0 0 / 44%);">In practice</p>
-        <h2 style="margin:0;font-size:clamp(1.5rem, 3vw, 2.25rem);font-weight:600;letter-spacing:-0.02em;color:#000;line-height:1.1;">A single page, considered down to the last detail.</h2>
+  <!-- SECTION_START:showcase -->
+  <section data-section="showcase" id="showcase" style="${pad()}">
+    <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:2.5rem;align-items:center;">
+      <div style="grid-column:span 6;display:flex;flex-direction:column;gap:1.5rem;">
+        <p style="margin:0;font-size:0.8rem;font-weight:500;letter-spacing:0.04em;color:rgb(0 0 0 / 44%);text-transform:uppercase;">In Practice</p>
+        <h2 style="margin:0;font-size:clamp(1.75rem, 3.5vw, 2.25rem);font-weight:600;letter-spacing:-0.02em;color:#000;line-height:1.15;">Engineered to remove friction at scale.</h2>
         <p style="margin:0;font-size:1rem;line-height:1.65;color:rgb(0 0 0 / 64%);">${escapeHtml(body)}</p>
+        <div style="display:flex;flex-direction:column;gap:1rem;margin-top:0.5rem;">
+          <div style="display:flex;align-items:baseline;gap:0.75rem;">
+            <span style="font-family:ui-monospace,monospace;font-size:0.85rem;font-weight:600;color:#000;">01</span>
+            <span style="font-size:0.95rem;color:rgb(0 0 0 / 72%);">Sub-100ms global latency with edge persistence</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:0.75rem;">
+            <span style="font-family:ui-monospace,monospace;font-size:0.85rem;font-weight:600;color:#000;">02</span>
+            <span style="font-size:0.95rem;color:rgb(0 0 0 / 72%);">Zero runtime dependencies or client bundle overhead</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:0.75rem;">
+            <span style="font-family:ui-monospace,monospace;font-size:0.85rem;font-weight:600;color:#000;">03</span>
+            <span style="font-size:0.95rem;color:rgb(0 0 0 / 72%);">Immutable schema versioning with local WAL reliability</span>
+          </div>
+        </div>
       </div>
-      <div style="grid-column:span 5;border:1px solid rgb(0 0 0 / 10%);border-radius:10px;padding:2.5rem;display:flex;flex-direction:column;gap:1.5rem;background:#fff;">
-        <p style="margin:0;font-size:0.75rem;font-weight:500;letter-spacing:0.04em;color:rgb(0 0 0 / 44%);">Engagement</p>
-        <div style="display:flex;flex-direction:column;gap:0.35rem;">
-          <span style="font-size:1rem;font-weight:600;color:#000;">One page, end to end</span>
-          <span style="font-size:0.9rem;color:rgb(0 0 0 / 56%);">Strategy, design and delivery scoped to a single self-contained page.</span>
-        </div>
-        <div style="height:1px;background:rgb(0 0 0 / 8%);"></div>
-        <div style="display:flex;flex-direction:column;gap:0.35rem;">
-          <span style="font-size:1rem;font-weight:600;color:#000;">Two to four weeks</span>
-          <span style="font-size:0.9rem;color:rgb(0 0 0 / 56%);">A clear timeline, one revision loop, and a file you ship the same day.</span>
-        </div>
-        <div style="height:1px;background:rgb(0 0 0 / 8%);"></div>
-        <div style="display:flex;flex-direction:column;gap:0.35rem;">
-          <span style="font-size:1rem;font-weight:600;color:#000;">Yours to keep</span>
-          <span style="font-size:0.9rem;color:rgb(0 0 0 / 56%);">No build step, no lock-in. One file that opens anywhere, forever.</span>
+      <div style="grid-column:span 6;">
+        <div style="border-radius:10px;overflow:hidden;border:1px solid rgb(0 0 0 / 10%);box-shadow:0 12px 30px -10px rgba(0,0,0,0.06);">
+          <img src="${imgs.showcase}" alt="${escapeHtml(intent.productName)} Showcase" loading="lazy" style="width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;" />
         </div>
       </div>
     </div>
-  </section>`;
+  </section>
+  <!-- SECTION_END:showcase -->`;
 }
 
 function buildTestimonial(intent: ParsedIntent, seed: number): string {
   const quote = pick(LOREM.quote, seed);
+  const imgs = getImages(intent.siteType);
   return `
-  <section style="${pad()}display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.5rem;">
-    <figure style="margin:0;max-width:60ch;display:flex;flex-direction:column;gap:1.5rem;">
+  <!-- SECTION_START:testimonial -->
+  <section data-section="testimonial" style="${pad()}display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.75rem;background:rgb(0 0 0 / 2%);border-top:1px solid rgb(0 0 0 / 8%);border-bottom:1px solid rgb(0 0 0 / 8%);">
+    <figure style="margin:0;max-width:62ch;display:flex;flex-direction:column;gap:1.5rem;align-items:center;">
       <blockquote style="margin:0;font-size:clamp(1.25rem, 2.5vw, 1.75rem);line-height:1.45;font-weight:500;color:#000;letter-spacing:-0.01em;">
         “${escapeHtml(quote)}”
       </blockquote>
-      <figcaption style="display:flex;align-items:center;justify-content:center;gap:0.75rem;font-size:0.9rem;">
-        <span style="width:36px;height:36px;border-radius:50%;background:rgb(0 0 0 / 6%);"></span>
-        <span style="color:rgb(0 0 0 / 64%);">A collaborator, on working with ${escapeHtml(intent.productName)}</span>
+      <figcaption style="display:flex;align-items:center;gap:0.85rem;font-size:0.9rem;">
+        <img src="${imgs.avatar}" alt="Executive portrait" loading="lazy" style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid rgb(0 0 0 / 10%);" />
+        <div style="display:flex;flex-direction:column;text-align:left;">
+          <span style="font-weight:600;color:#000;">Elena Vance</span>
+          <span style="color:rgb(0 0 0 / 56%);font-size:0.8rem;">VP of Platform Engineering, Vektor Global</span>
+        </div>
       </figcaption>
     </figure>
-  </section>`;
+  </section>
+  <!-- SECTION_END:testimonial -->`;
 }
 
 function buildProcess(intent: ParsedIntent, seed: number): string {
   const steps = [
     [
-      "Listen",
-      "One conversation. We learn what you are making, who it is for, and what success looks like before anything is designed.",
+      "Define Spec",
+      "One plain language prompt translates directly into typed domain constraints and layout requirements.",
     ],
     [
-      "Sketch",
-      "A small set of directions, shown as they are made. Nothing is hidden; nothing is precious. The work improves in the open.",
+      "Synthesize",
+      "The engine streams responsive, self-contained HTML directly into a secure sandbox at sub-second speeds.",
     ],
     [
-      "Refine",
-      "The chosen direction is carried through every detail — type, space, motion, and the quiet things that hold a page together.",
+      "Verify & Version",
+      "Automated DOM audits evaluate SEO, accessibility, and bundle performance while writing immutable versions to SQLite.",
     ],
     [
-      "Ship",
-      "A self-contained file you can open anywhere. No build step, no dependencies, no lock-in. The work is yours.",
+      "Deploy & Own",
+      "Export as a clean single-file bundle or trigger an enterprise webhook to ship immediately to edge infrastructure.",
     ],
   ];
   const items = steps
@@ -193,8 +277,8 @@ function buildProcess(intent: ParsedIntent, seed: number): string {
       const num = String(i + 1).padStart(2, "0");
       return `
       <div style="display:flex;gap:1.5rem;padding:1.5rem 0;border-top:1px solid rgb(0 0 0 / 8%);">
-        <span style="font-family:ui-monospace,monospace;font-size:0.8rem;font-weight:500;color:rgb(0 0 0 / 44%);padding-top:0.2rem;">${num}</span>
-        <div style="display:flex;flex-direction:column;gap:0.4rem;">
+        <span style="font-family:ui-monospace,monospace;font-size:0.85rem;font-weight:600;color:rgb(0 0 0 / 44%);padding-top:0.2rem;">${num}</span>
+        <div style="display:flex;flex-direction:column;gap:0.35rem;">
           <h3 style="margin:0;font-size:1.05rem;font-weight:600;color:#000;">${escapeHtml(t)}</h3>
           <p style="margin:0;font-size:0.95rem;line-height:1.6;color:rgb(0 0 0 / 62%);">${escapeHtml(d)}</p>
         </div>
@@ -202,42 +286,55 @@ function buildProcess(intent: ParsedIntent, seed: number): string {
     })
     .join("\n");
   return `
-  <section id="process" style="${pad()}">
-    <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:2rem;">
+  <!-- SECTION_START:process -->
+  <section data-section="process" id="process" style="${pad()}">
+    <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:2.5rem;">
       <div style="grid-column:span 5;display:flex;flex-direction:column;gap:1rem;">
-        <p style="margin:0;font-size:0.8rem;font-weight:500;letter-spacing:0.04em;color:rgb(0 0 0 / 44%);">How it works</p>
-        <h2 style="margin:0;font-size:clamp(1.5rem, 3vw, 2rem);font-weight:600;letter-spacing:-0.02em;color:#000;line-height:1.1;">Four steps, no ceremony.</h2>
+        <p style="margin:0;font-size:0.8rem;font-weight:500;letter-spacing:0.04em;color:rgb(0 0 0 / 44%);text-transform:uppercase;">Workflow</p>
+        <h2 style="margin:0;font-size:clamp(1.5rem, 3vw, 2.25rem);font-weight:600;letter-spacing:-0.02em;color:#000;line-height:1.15;">From intent to production asset.</h2>
+        <p style="margin:0;font-size:0.95rem;line-height:1.6;color:rgb(0 0 0 / 64%);">A deterministic execution loop designed for high velocity without operational compromise.</p>
       </div>
-      <div style="grid-column:span 7;display:flex;flex-direction:column;gap:0;">
+      <div style="grid-column:span 7;display:flex;flex-direction:column;">
         ${items}
       </div>
     </div>
-  </section>`;
+  </section>
+  <!-- SECTION_END:process -->`;
 }
 
 function buildCta(intent: ParsedIntent): string {
   return `
-  <section id="contact" style="${pad()}display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.5rem;background:rgb(0 0 0 / 3%);">
-    <h2 style="margin:0;font-size:clamp(1.75rem, 4vw, 2.75rem);font-weight:600;letter-spacing:-0.02em;color:#000;line-height:1.1;">Ready to begin?</h2>
-    <p style="margin:0 auto;max-width:40ch;font-size:1.05rem;line-height:1.6;color:rgb(0 0 0 / 62%);">Tell us what you are making. We respond within two working days.</p>
-    <a href="mailto:hello@${intent.productName.toLowerCase().replace(/[^a-z0-9]/g, "")}.example" style="padding:0.9rem 2rem;border-radius:8px;background:#000;color:#fff;font-weight:500;text-decoration:none;font-size:0.95rem;">${intent.cta}</a>
-  </section>`;
+  <!-- SECTION_START:cta -->
+  <section data-section="cta" id="contact" style="${pad()}display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.5rem;background:rgb(0 0 0 / 3%);">
+    <h2 style="margin:0;font-size:clamp(1.75rem, 4vw, 2.75rem);font-weight:600;letter-spacing:-0.02em;color:#000;line-height:1.1;">Ready to deploy?</h2>
+    <p style="margin:0 auto;max-width:44ch;font-size:1.05rem;line-height:1.6;color:rgb(0 0 0 / 62%);">Connect your enterprise workspace and start generating high-converting web assets today.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;">
+      <a href="mailto:enterprise@${intent.productName.toLowerCase().replace(/[^a-z0-9]/g, "")}.example" style="padding:0.9rem 2rem;border-radius:8px;background:#000;color:#fff;font-weight:500;text-decoration:none;font-size:0.95rem;">${intent.cta}</a>
+    </div>
+  </section>
+  <!-- SECTION_END:cta -->`;
 }
 
 function buildFooter(intent: ParsedIntent): string {
   return `
-  <footer style="${pad()}display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem;font-size:0.85rem;color:rgb(0 0 0 / 56%);padding-top:2rem;padding-bottom:2rem;border-top:1px solid rgb(0 0 0 / 8%);">
+  <!-- SECTION_START:footer -->
+  <footer data-section="footer" style="${pad()}display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem;font-size:0.85rem;color:rgb(0 0 0 / 56%);padding-top:2rem;padding-bottom:2rem;border-top:1px solid rgb(0 0 0 / 8%);background:#ffffff;">
     <div style="display:flex;flex-direction:column;gap:0.5rem;">
-      <span style="font-weight:600;color:#000;">${escapeHtml(intent.productName)}</span>
-      <span>© ${new Date().getFullYear()}. All rights reserved.</span>
+      <span style="font-weight:600;color:#000;display:flex;align-items:center;gap:0.5rem;">
+        <span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#000;"></span>
+        ${escapeHtml(intent.productName)}
+      </span>
+      <span>© ${new Date().getFullYear()} ${escapeHtml(intent.productName)}. Enterprise edition. All rights reserved.</span>
     </div>
     <div style="display:flex;gap:2rem;flex-wrap:wrap;">
       <a href="#top" style="color:inherit;text-decoration:none;">Back to top</a>
-      <a href="#work" style="color:inherit;text-decoration:none;">Work</a>
+      <a href="#features" style="color:inherit;text-decoration:none;">Features</a>
+      <a href="#showcase" style="color:inherit;text-decoration:none;">Showcase</a>
       <a href="#process" style="color:inherit;text-decoration:none;">Process</a>
       <a href="#contact" style="color:inherit;text-decoration:none;">Contact</a>
     </div>
-  </footer>`;
+  </footer>
+  <!-- SECTION_END:footer -->`;
 }
 
 function buildHtml(intent: ParsedIntent, seed: number): string {

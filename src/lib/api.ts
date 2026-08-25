@@ -119,13 +119,67 @@ export async function deleteProject(id: string): Promise<void> {
   await request(`/api/projects/${id}`, { method: "DELETE" });
 }
 
+export async function updateProjectName(id: string, name: string): Promise<Project> {
+  const data = await request<{ project: Project }>(`/api/projects/${id}`, {
+    method: "PUT",
+    body: JSON.stringify({ name }),
+  });
+  return data.project;
+}
+
+export async function updateVersionHtml(
+  id: string,
+  versionId: string,
+  html: string,
+): Promise<Project> {
+  const data = await request<{ project: Project }>(`/api/projects/${id}`, {
+    method: "PUT",
+    body: JSON.stringify({ versionId, html }),
+  });
+  return data.project;
+}
+
+export async function fetchImages(query?: string, category?: string): Promise<ImageMedia[]> {
+  if (isServer) return [];
+  const params = new URLSearchParams();
+  if (query) params.set("q", query);
+  if (category) params.set("category", category);
+  const data = await request<{ images: ImageMedia[] }>(`/api/images?${params.toString()}`);
+  return data.images;
+}
+
+export async function auditPage(html: string): Promise<AuditResult> {
+  return await request<AuditResult>("/api/audit", {
+    method: "POST",
+    body: JSON.stringify({ html }),
+  });
+}
+
+export async function deployPage(
+  projectId: string,
+  versionId: string,
+  html: string,
+): Promise<DeployResult> {
+  return await request<DeployResult>("/api/deploy", {
+    method: "POST",
+    body: JSON.stringify({ projectId, versionId, html }),
+  });
+}
+
+export async function runSqlQuery(query: string): Promise<SqlQueryResult> {
+  return await request<SqlQueryResult>("/api/db/query", {
+    method: "POST",
+    body: JSON.stringify({ query }),
+  });
+}
+
 export function exportVersion(v: { id: string; html: string; meta: { title: string } }): void {
   // Client-only download; unchanged from before.
   const blob = new Blob([v.html], { type: "text/html" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `${v.meta.title}-${v.id}.html`;
+  a.download = `${v.meta.title.toLowerCase().replace(/\s+/g, "-") || "site"}-${v.id || "export"}.html`;
   document.body.appendChild(a);
   a.click();
   a.remove();

@@ -1,7 +1,15 @@
 // /api/projects/:id — read, switch active, regenerate, or delete a project.
 
 import type { APIEvent } from "@solidjs/start/server";
-import { deleteProject, getProject, regenerate, setActiveProject, setVersion } from "~/lib/repo";
+import {
+  deleteProject,
+  getProject,
+  regenerate,
+  setActiveProject,
+  setVersion,
+  updateProjectName,
+  updateVersionHtml,
+} from "~/lib/repo";
 
 function json(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
@@ -31,12 +39,22 @@ export async function POST(event: APIEvent) {
   return json({ project });
 }
 
-// PUT /api/projects/:id — set the active version or mark the project active.
+// PUT /api/projects/:id — set the active version, update name, or update version HTML.
 export async function PUT(event: APIEvent) {
   const id = event.params.id;
   const body = await event.request.json();
-  if (body.active) setActiveProject(id);
-  if (body.versionId) setVersion(id, body.versionId);
+  if (body.name) {
+    updateProjectName(id, body.name);
+  }
+  if (body.html && body.versionId) {
+    updateVersionHtml(id, body.versionId, body.html);
+  }
+  if (body.active) {
+    setActiveProject(id);
+  }
+  if (body.versionId && !body.html) {
+    setVersion(id, body.versionId);
+  }
   const project = getProject(id);
   if (!project) return notFound();
   return json({ project });

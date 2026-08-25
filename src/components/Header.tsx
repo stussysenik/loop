@@ -11,14 +11,17 @@ import { createSignal, Show } from "solid-js";
 // decoration. A menu on small screens collapses the same anchors.
 
 const NAV = [
-  { href: "#harness", label: "Generate" },
-  { href: "#database", label: "Database" },
+  { href: "/#overview", label: "Overview" },
+  { href: "/#architecture", label: "Architecture" },
+  { href: "/#gallery", label: "Showcase" },
+  { href: "/#comparison", label: "Enterprise" },
+  { href: "/editor", label: "Studio", isRoute: true },
 ];
 
 export function Header() {
   return (
     <header class="sticky top-0 z-30 border-b border-ink-100 bg-white">
-      <div class="mx-auto flex h-14 max-w-5xl items-center justify-between gap-6 px-6">
+      <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-6 px-6">
         {/* Brand — text only, flush left. The home link. */}
         <A
           href="/"
@@ -27,26 +30,35 @@ export function Header() {
           <span aria-hidden="true" class="font-mono text-[13px] text-ink-300">
             ◇
           </span>
-          Loop
+          <span class="font-semibold">Loop</span>
+          <span class="rounded bg-ink-50 px-1.5 py-0.5 font-mono text-[10px] text-ink-500">
+            Enterprise
+          </span>
         </A>
 
         {/* Section anchors — the in-page map. Hidden on small screens. */}
         <nav class="hidden items-center gap-7 text-[13px] font-medium text-ink-700 sm:flex">
-          {NAV.map((item) => (
-            <a href={item.href} class="transition hover:text-ink-900">
-              {item.label}
-            </a>
-          ))}
+          {NAV.map((item) =>
+            item.isRoute ? (
+              <A href={item.href} class="transition hover:text-ink-900">
+                {item.label}
+              </A>
+            ) : (
+              <a href={item.href} class="transition hover:text-ink-900">
+                {item.label}
+              </a>
+            ),
+          )}
         </nav>
 
         {/* Primary action — the heaviest element, and the only one. */}
         <div class="flex items-center gap-3">
-          <a
-            href="#harness"
-            class="rounded-md bg-ink-900 px-3.5 py-1.5 text-[13px] font-medium text-white transition active:scale-[0.97]"
+          <A
+            href="/editor"
+            class="rounded-md bg-ink-900 px-3.5 py-1.5 text-[13px] font-medium text-white transition hover:bg-black active:scale-[0.97]"
           >
-            Start generating
-          </a>
+            Launch Studio →
+          </A>
 
           {/* Same anchors, collapsed behind a menu on small screens. */}
           <div class="sm:hidden">

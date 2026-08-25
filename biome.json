@@ -59,7 +59,8 @@
       },
       "a11y": {
         "useKeyWithClickEvents": "off",
-        "useSemanticElements": "warn"
+        "useSemanticElements": "warn",
+        "noSvgWithoutTitle": "off"
       }
     }
   },

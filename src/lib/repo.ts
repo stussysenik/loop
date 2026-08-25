@@ -166,6 +166,25 @@ export function setVersion(projectId: string, versionId: string): void {
   tx();
 }
 
+export function updateVersionHtml(projectId: string, versionId: string, html: string): Project {
+  const db = getDB();
+  db.prepare("UPDATE versions SET html = ? WHERE id = ? AND project_id = ?").run(
+    html,
+    versionId,
+    projectId,
+  );
+  return getProject(projectId)!;
+}
+
+export function updateProjectName(id: string, name: string): Project {
+  const db = getDB();
+  db.prepare("UPDATE projects SET name = ? WHERE id = ?").run(
+    name.trim() || "Untitled project",
+    id,
+  );
+  return getProject(id)!;
+}
+
 export function deleteProject(id: string): void {
   const db = getDB();
   db.prepare("DELETE FROM projects WHERE id = ?").run(id);

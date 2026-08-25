@@ -64,3 +64,62 @@ export interface DatabaseWrapper {
   schema: number;
   db: Database;
 }
+
+export type EditorView = "canvas" | "blocks" | "assets" | "code" | "database" | "deploy";
+
+export type DeviceViewport = "desktop" | "tablet" | "mobile";
+
+export interface ImageMedia {
+  id: string;
+  url: string;
+  thumbUrl: string;
+  title: string;
+  photographer: string;
+  photographerUrl: string;
+  width: number;
+  height: number;
+  category: string;
+}
+
+export interface AuditCheck {
+  id: string;
+  category: "seo" | "a11y" | "perf" | "best-practices";
+  title: string;
+  passed: boolean;
+  message: string;
+  severity: "critical" | "warning" | "info";
+}
+
+export interface AuditResult {
+  overallScore: number;
+  seoScore: number;
+  a11yScore: number;
+  perfScore: number;
+  bestPracticesScore: number;
+  metrics: {
+    domElements: number;
+    htmlSizeBytes: number;
+    imageCount: number;
+    headingCount: number;
+    linkCount: number;
+  };
+  checklist: AuditCheck[];
+}
+
+export interface DeployResult {
+  deploymentId: string;
+  status: "ready" | "building" | "failed";
+  stagingUrl: string;
+  deployedAt: number;
+  edgeRegions: string[];
+  ttfbMs: number;
+  sslStatus: "active" | "provisioning";
+  logs: string[];
+}
+
+export interface SqlQueryResult {
+  columns: string[];
+  rows: Record<string, unknown>[];
+  rowCount: number;
+  executionTimeMs: number;
+}

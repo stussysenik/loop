@@ -13,9 +13,8 @@ import { generateVersion } from "~/lib/generate";
 import { SYSTEM_PROMPT } from "~/lib/prompt";
 
 const CEREBRAS_BASE = "https://api.cerebras.ai/v1";
-// Model is env-overridable; default is the strongest available instruct model
-// on this Cerebras key. (The old "llama3.1-70b" never existed on the account.)
-const MODEL = process.env.CEREBRAS_MODEL ?? "gpt-oss-120b";
+// Model is env-overridable; default is the high-performance Llama 3.3 70B instruct model
+const MODEL = process.env.CEREBRAS_MODEL ?? "llama-3.3-70b";
 
 // When the upstream model is unreachable (no quota, network, auth) we fall back
 // to the deterministic template engine and stream it back token-by-token. The
